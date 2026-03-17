@@ -1,0 +1,29 @@
+name: Public Data Collector
+
+on:
+  schedule:
+    - cron: '0 * * * *'  # runs every hour
+  workflow_dispatch:       # allows manual run from GitHub
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          cd pubdash-pg/collector
+          pip install -r requirements.txt
+
+      - name: Run collector
+        run: |
+          cd pubdash-pg/collector
+          python collector.py
