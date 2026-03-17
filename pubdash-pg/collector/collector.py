@@ -352,8 +352,4 @@ def run_all():
 
 if __name__ == '__main__':
     run_all()
-    schedule.every(1).hours.do(run_all)
-    print("\n⏰ Running every hour. Ctrl+C to stop.")
-    while True:
-        schedule.run_pending()
-        time.sleep(60)
+    
