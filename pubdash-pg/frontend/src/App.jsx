@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const API = 'http://localhost:8000/api'
+const API = 'https://public-data-dashboard.onrender.com/api'
 
 const INDUSTRIES = [
   { id:'crypto',      label:'₿ Crypto',       color:'#f7931a' },
